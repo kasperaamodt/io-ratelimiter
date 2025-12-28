@@ -6,7 +6,7 @@ on:
 
 permissions:
     contents: read
-    packages: write
+    id-token: write
 
 jobs:
     build:
@@ -61,9 +61,5 @@ jobs:
                   node-version: '20.x'
                   registry-url: 'https://registry.npmjs.org'
 
-            - name: Configure npm for public registry
-              run: |
-                  echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > .npmrc
-
             - name: Publish to npm
-              run: npm publish --access public
+              run: npm publish --provenance --access public
